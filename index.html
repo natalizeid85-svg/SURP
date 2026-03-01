@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>مفاجأة خاصة 🎁</title>
+    <style>
+        :root { --p: #ff4d6d; --bg: #fff0f3; }
+        body { margin: 0; font-family: sans-serif; background: var(--bg); display: flex; justify-content: center; align-items: center; height: 100vh; overflow: hidden; }
+        .card { background: white; padding: 30px; border-radius: 20px; box-shadow: 0 10px 30px rgba(0,0,0,0.1); text-align: center; width: 320px; position: relative; }
+        .main-img { width: 120px; height: 120px; border-radius: 50%; object-fit: cover; border: 3px solid var(--p); }
+        .btns { display: flex; justify-content: center; gap: 15px; margin-top: 30px; height: 50px; align-items: center; }
+        button { padding: 10px 20px; border: none; border-radius: 50px; cursor: pointer; font-weight: bold; transition: 0.2s; }
+        #yes { background: var(--p); color: white; font-size: 18px; z-index: 100; }
+        #no { background: #ccc; color: white; position: absolute; transition: 0.1s; }
+        #step2 { display: none; }
+        input { width: 80%; padding: 10px; margin: 15px 0; border: 2px solid #ff85a1; border-radius: 10px; }
+    </style>
+</head>
+<body>
+
+    <div class="card">
+        <div id="step1">
+            <img src="https://media.giphy.com/media/v1.Y2lkPTc5MGI3NjExOHpueGZ3bmZ6ZndueGZ3bmZ6ZndueGZ3bmZ6ZndueGZ3JmVwPXYxX2ludGVybmFsX2dpZl9ieV9pZAmS8mZfaWQ9MSZjdD1z/L95W4wv8nnb9V0K18L/giphy.gif" class="main-img">
+            <h2>بتحبني؟ 🙄</h2>
+            <div class="btns">
+                <button id="yes">أكيد! ❤️</button>
+                <button id="no">لأ 😜</button>
+            </div>
+        </div>
+
+        <div id="step2">
+            <h2>كنت عارفة! 🥰</h2>
+            <p>شو سنة أول لقاء لفتح اللغز؟</p>
+            <input type="text" id="pass" placeholder="مثلاً: 2024">
+            <button onclick="check()" style="background:var(--p); color:white;">فتح</button>
+        </div>
+    </div>
+
+    <script>
+        const y = document.getElementById('yes');
+        const n = document.getElementById('no');
+        let s = 18;
+
+        n.addEventListener('mouseover', () => {
+            n.style.left = Math.random() * (window.innerWidth - 100) + 'px';
+            n.style.top = Math.random() * (window.innerHeight - 50) + 'px';
+        });
+
+        y.addEventListener('mouseover', () => {
+            s += 5; y.style.fontSize = s + 'px';
+        });
+
+        y.addEventListener('click', () => {
+            document.getElementById('step1').style.display = 'none';
+            document.getElementById('step2').style.display = 'block';
+        });
+
+        function check() {
+            if(document.getElementById('pass').value === "2024") {
+                alert("صح! مفاجأتك هي: عشا فخم الليلة 🕯️");
+            } else {
+                alert("خطأ! ركز 😉");
+            }
+        }
+    </script>
+</body>
+</html>
